@@ -128,6 +128,89 @@
           one card at a time.
         </p>
       </section>
+      <section class="new-deck-view" id="new-deck-view" hidden>
+        <h2 class="new-deck-view__title">New Deck</h2>
+        <form class="new-deck-view__form" id="new-deck-form">
+          <fieldset class="new-deck-view__color-picker">
+            <legend class="new-deck-view__legend">Pick the deck color</legend>
+            <label class="new-deck-view__color-label" for="green">
+              <input
+                class="new-deck-view__color-input new-deck-view__color-input_color_green"
+                type="radio"
+                id="green"
+                name="color"
+                value="#64D583"
+                aria-label="Green"
+                checked
+              />
+            </label>
+            <label class="new-deck-view__color-label" for="blue">
+              <input
+                class="new-deck-view__color-input new-deck-view__color-input_color_blue"
+                type="radio"
+                id="blue"
+                name="color"
+                value="#91A8F9"
+                aria-label="Blue"
+              />
+            </label>
+            <label class="new-deck-view__color-label" for="purple">
+              <input
+                class="new-deck-view__color-input new-deck-view__color-input_color_purple"
+                type="radio"
+                id="purple"
+                name="color"
+                value="#AA8EF0"
+                aria-label="Purple"
+              />
+            </label>
+            <label class="new-deck-view__color-label" for="pink">
+              <input
+                class="new-deck-view__color-input new-deck-view__color-input_color_pink"
+                type="radio"
+                id="pink"
+                name="color"
+                value="#EE92D7"
+                aria-label="Pink"
+              />
+            </label>
+            <label class="new-deck-view__color-label" for="orange">
+              <input
+                class="new-deck-view__color-input new-deck-view__color-input_color_orange"
+                type="radio"
+                id="orange"
+                name="color"
+                value="#EE955E"
+                aria-label="Orange"
+              />
+            </label>
+            <label class="new-deck-view__color-label" for="yellow">
+              <input
+                class="new-deck-view__color-input new-deck-view__color-input_color_yellow"
+                type="radio"
+                id="yellow"
+                name="color"
+                value="#F5D770"
+                aria-label="Yellow"
+              />
+            </label>
+          </fieldset>
+
+          <label class="new-deck-view__label" for="deck-json">
+            Write the JSON array of cards so that it matches this schema
+            <textarea
+              class="new-deck-view__input"
+              id="deck-json"
+              name="deck-json"
+              rows="8"
+              required
+            ></textarea>
+          </label>
+          <button class="new-deck-view__submit-btn" type="submit" disabled>
+            Create the Deck
+          </button>
+        </form>
+      </section>
     </main>
     <footer class="footer">
       <p class="footer__text">&copy; 2026 Around the U.S.</p>

@@ -10,6 +10,7 @@ const carousel = document.querySelector("#carousel");
 const notFoundSelection = document.querySelector("#not-found");
 const homeDecksList = homeSelection.querySelector(".gallery__list");
 const newDeckBtn = homeSelection.querySelector(".gallery__new-card-btn");
+const newDeckView = document.querySelector("#new-deck-view");
 
 function saveDecks() {
   localStorage.setItem("flashcards-decks", JSON.stringify(decks));
@@ -53,9 +54,11 @@ function renderHomeView() {
 }
 
 function hideViews() {
-  [homeSelection, deckView, carousel, notFoundSelection].forEach((view) => {
-    view.style.display = "none";
-  });
+  [homeSelection, deckView, carousel, notFoundSelection, newDeckView].forEach(
+    (view) => {
+      view.style.display = "none";
+    },
+  );
 }
 
 function router() {
@@ -67,6 +70,11 @@ function router() {
   document.querySelector("#about").hidden = !isAboutPage;
 
   if (isAboutPage) return;
+  if (hash === "#new-deck-view" || hash === "#new-deck") {
+    newDeckView.hidden = false;
+    newDeckView.style.display = "block";
+    return;
+  }
 
   if (hash === "#home" || hash === "" || hash === "#") {
     renderHomeView();
@@ -96,14 +104,7 @@ function router() {
 }
 
 newDeckBtn.addEventListener("click", () => {
-  const newDeck = {
-    id: Date.now(),
-    name: "New Deck",
-    cards: [],
-  };
-  decks.push(newDeck);
-  renderDeckEl(newDeck);
-  saveDecks();
+  window.location.hash = "#new-deck-view";
 });
 
 router();

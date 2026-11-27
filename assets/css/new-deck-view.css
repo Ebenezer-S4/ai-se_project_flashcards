@@ -1,0 +1,119 @@
+.new-deck-view__color-input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.new-deck-view__color-input_color_green {
+  background-color: #64d583;
+}
+
+.new-deck-view__color-input_color_blue {
+  background-color: #91a8f9;
+}
+
+.new-deck-view__color-input_color_purple {
+  background-color: #aa8ef0;
+}
+
+.new-deck-view__color-input_color_pink {
+  background-color: #ee92d7;
+}
+
+.new-deck-view__color-input_color_orange {
+  background-color: #ee955e;
+}
+
+.new-deck-view__color-input_color_yellow {
+  background-color: #f5d770;
+}
+
+.new-deck-view__color-input:checked {
+  border-color: rgb(0 0 0 / 0.2);
+}
+
+.new-deck-view__color-input:hover {
+  border-color: rgb(0 0 0 / 0.4);
+}
+
+.new-deck-view__color-input:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.new-deck-view__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.new-deck-view__label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.new-deck-view__input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.new-deck-view__submit-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.new-deck-view__submit-btn:disabled {
+  background-color: #e5e5e5;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.new-deck-view__color-picker {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.new-deck-view__legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.new-deck-view__input:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.new-deck-view__submit-btn:enabled:hover {
+  background-color: #333;
+}
+
+.new-deck-view__submit-btn:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 600px) {
+  .new-deck-view__submit-btn {
+    align-self: stretch;
+  }
+}
