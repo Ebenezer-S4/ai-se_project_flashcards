@@ -2,6 +2,7 @@ import { decks, getDeckbyID } from "./decks.js";
 import { renderCarouselView } from "./carousel.js";
 import { hexToString } from "./colors.js";
 import { renderDeckView } from "./deck-view.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const homeSelection = document.querySelector("#home");
@@ -73,6 +74,7 @@ function router() {
   if (hash === "#new-deck-view" || hash === "#new-deck") {
     newDeckView.hidden = false;
     newDeckView.style.display = "block";
+    disableSubmitBtn();
     return;
   }
 
