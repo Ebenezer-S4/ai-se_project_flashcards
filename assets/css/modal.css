@@ -1,0 +1,46 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal_visible {
+  display: flex;
+}
+
+.modal__content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  border-radius: 16px;
+  background-color: #fff;
+  color: #222;
+}
+
+.modal__title {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+
+.modal__error {
+  margin: 0 0 24px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.modal__close {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #222;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
