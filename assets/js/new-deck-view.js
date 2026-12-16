@@ -1,4 +1,5 @@
-import { decks } from "./decks.js";
+import { fetchedDecks } from "./decks.js";
+import { addDeck } from "./api.js";
 
 const form = document.querySelector("#new-deck-form");
 const submitBtn = form.querySelector('button[type="submit"]');
@@ -58,17 +59,20 @@ form.addEventListener("submit", (evt) => {
     );
     return;
   }
-  const name = jsonData.name;
-  const id = `${slugify(name)}-${Date.now()}`;
 
-  decks.push({
-    id,
+  addDeck({
+    name: jsonData.name,
     color,
-    name,
     cards: jsonData.cards,
-  });
-
-  window.location.hash = "deck/" + id;
+  })
+    .then((deck) => {
+      fetchedDecks.push(deck);
+      form.reset();
+      window.location.hash = "deck/" + deck._id;
+    })
+    .catch((error) => {
+      showError(String(error));
+    });
 });
 
 function slugify(text) {

@@ -794,4 +794,4 @@ function getDeckbyID(deckId) {
 }
 
 const fetchedDecks = [];
-export { decks, getDeckbyID, setDecks, fetchedDecks };
+export { decks, getDeckbyID, fetchedDecks };

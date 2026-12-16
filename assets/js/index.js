@@ -3,7 +3,7 @@ import { renderCarouselView } from "./carousel.js";
 import { hexToString } from "./colors.js";
 import { renderDeckView } from "./deck-view.js";
 import { disableSubmitBtn, showError } from "./new-deck-view.js";
-import { getDecks } from "./api.js";
+import { getDecks, deleteDeck } from "./api.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const homeSelection = document.querySelector("#home");
@@ -34,15 +34,22 @@ function createDeckEl(deck) {
   countEl.textContent = `${deck.cards.length} Cards`;
 
   deleteBtn.addEventListener("click", () => {
-    const deckIndex = fetchedDecks.findIndex((item) => item._id === deck._id);
+    deleteDeck(deck._id)
+      .then(() => {
+        const deckIndex = fetchedDecks.findIndex(
+          (item) => item._id === deck._id,
+        );
 
-    if (deckIndex !== -1) {
-      fetchedDecks.splice(deckIndex, 1);
-      saveDecks();
-      deckEl.remove();
-    }
+        if (deckIndex !== -1) {
+          fetchedDecks.splice(deckIndex, 1);
+        }
+
+        deckEl.remove();
+      })
+      .catch((error) => {
+        showError(String(error));
+      });
   });
-
   return deckEl;
 }
 
@@ -122,4 +129,5 @@ document.addEventListener("DOMContentLoaded", () => {
       router();
     });
 });
+
 window.addEventListener("hashchange", router);
