@@ -32,14 +32,16 @@ function createFlashcardEl(flashcard, deck) {
 
   deleteBtn.addEventListener("click", () => {
     const flashcardIndex = deck.cards.findIndex(
-      (item) => item.id === flashcard.id,
+      (item) => item._id === flashcard._id,
     );
 
     if (flashcardIndex !== -1) {
       deck.cards.splice(flashcardIndex, 1);
       saveDecks();
       flashcardEl.remove();
-      const deckEl = homeDecksList.querySelector(`.card[data-id="${deck.id}"]`);
+      const deckEl = homeDecksList.querySelector(
+        `.card[data-id="${deck._id}"]`,
+      );
       if (deckEl) {
         deckEl.querySelector(".card__count").textContent =
           `${deck.cards.length} Cards`;
@@ -80,7 +82,7 @@ function renderDeckView(deck) {
       newCardItem,
     );
 
-    const deckEl = homeDecksList.querySelector(`.card[data-id="${deck.id}"]`);
+    const deckEl = homeDecksList.querySelector(`.card[data-id="${deck._id}"]`);
     if (deckEl) {
       deckEl.querySelector(".card__count").textContent =
         `${deck.cards.length} Cards`;
@@ -88,7 +90,7 @@ function renderDeckView(deck) {
   };
 
   practiceBtn.onclick = () => {
-    window.location.hash = `#carousel/${deck.id}`;
+    window.location.hash = `#carousel/${deck._id}`;
   };
 }
 

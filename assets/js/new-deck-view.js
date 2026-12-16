@@ -12,7 +12,7 @@ errorCloseBtn.addEventListener("click", () => {
   errorModal.classList.remove("modal_visible");
 });
 
-function showError(message) {
+export function showError(message) {
   errorMessage.textContent = message;
   errorModal.classList.add("modal_visible");
 }

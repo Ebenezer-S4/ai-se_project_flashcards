@@ -1,8 +1,9 @@
-import { decks, getDeckbyID } from "./decks.js";
+import { decks, getDeckbyID, fetchedDecks } from "./decks.js";
 import { renderCarouselView } from "./carousel.js";
 import { hexToString } from "./colors.js";
 import { renderDeckView } from "./deck-view.js";
-import { disableSubmitBtn } from "./new-deck-view.js";
+import { disableSubmitBtn, showError } from "./new-deck-view.js";
+import { getDecks } from "./api.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const homeSelection = document.querySelector("#home");
@@ -25,18 +26,18 @@ function createDeckEl(deck) {
   const deleteBtn = template.querySelector(".card__delete-btn");
   const deckLink = template.querySelector(".card__link");
 
-  deckEl.dataset.id = deck.id;
+  deckEl.dataset.id = deck._id;
   const colorName = hexToString(deck.color);
   deckEl.classList.add(`card_color_${colorName || "green"}`);
-  deckLink.href = `#deck/${deck.id}`;
+  deckLink.href = `#deck/${deck._id}`;
   titleEl.textContent = deck.name;
   countEl.textContent = `${deck.cards.length} Cards`;
 
   deleteBtn.addEventListener("click", () => {
-    const deckIndex = decks.findIndex((item) => item.id === deck.id);
+    const deckIndex = fetchedDecks.findIndex((item) => item._id === deck._id);
 
     if (deckIndex !== -1) {
-      decks.splice(deckIndex, 1);
+      fetchedDecks.splice(deckIndex, 1);
       saveDecks();
       deckEl.remove();
     }
@@ -51,7 +52,7 @@ function renderDeckEl(deck) {
 
 function renderHomeView() {
   homeDecksList.querySelectorAll(".card").forEach((card) => card.remove());
-  decks.forEach(renderDeckEl);
+  fetchedDecks.forEach(renderDeckEl);
 }
 
 function hideViews() {
@@ -109,5 +110,16 @@ newDeckBtn.addEventListener("click", () => {
   window.location.hash = "#new-deck-view";
 });
 
-router();
+document.addEventListener("DOMContentLoaded", () => {
+  getDecks()
+    .then((decks) => {
+      fetchedDecks.push(...decks);
+    })
+    .catch((error) => {
+      showError(String(error));
+    })
+    .finally(() => {
+      router();
+    });
+});
 window.addEventListener("hashchange", router);

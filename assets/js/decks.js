@@ -1,3 +1,16 @@
+function setDecks(apiDecks) {
+  const updatedDecks = apiDecks.map((deck) => ({
+    ...deck,
+    id: deck._id,
+    cards: deck.cards.map((card) => ({
+      ...card,
+      id: card._id,
+    })),
+  }));
+
+  decks.splice(0, decks.length, ...updatedDecks);
+}
+
 const decks = [
   {
     id: "html-basics",
@@ -758,13 +771,17 @@ const decks = [
     color: "#f5d770",
   },
 ];
-const originalGitBasics = decks.find(deck => deck.id === "git-basics");
+const originalGitBasics = decks.find((deck) => deck.id === "git-basics");
 const savedDecks = localStorage.getItem("flashcards-decks");
 if (savedDecks !== null) {
   decks.splice(0, decks.length, ...JSON.parse(savedDecks));
 }
-if (originalGitBasics && !decks.some(deck => deck.id === originalGitBasics.id)) {
-    decks.push(originalGitBasics); localStorage.setItem("flashcards-decks", JSON.stringify(decks));
+if (
+  originalGitBasics &&
+  !decks.some((deck) => deck.id === originalGitBasics.id)
+) {
+  decks.push(originalGitBasics);
+  localStorage.setItem("flashcards-decks", JSON.stringify(decks));
 }
 /**
  * Retrieves a deck object by its ID from the decks array.
@@ -773,7 +790,8 @@ if (originalGitBasics && !decks.some(deck => deck.id === originalGitBasics.id)) 
  * @returns {object|undefined} The deck object if found, undefined otherwise
  */
 function getDeckbyID(deckId) {
-  return decks.find((deck) => String(deck.id) === String(deckId));
+  return fetchedDecks.find((deck) => String(deck._id) === String(deckId));
 }
 
-export { decks, getDeckbyID };
+const fetchedDecks = [];
+export { decks, getDeckbyID, setDecks, fetchedDecks };
