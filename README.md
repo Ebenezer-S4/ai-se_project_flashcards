@@ -10,6 +10,12 @@ https://ebenezer-s4.github.io/ai-se_project_flashcards/
 
 ## Features
 
+- Create new decks by entering JSON and selecting a color.
+- Display validation and API error messages in a dismissible modal.
+- Load, create, and delete decks through an authenticated remote API.
+- Store deck changes in a remote database so they persist after reloading.
+- View app instructions and an example JSON deck on the About page.
+- Document all named JavaScript functions with JSDoc.
 - Colored decks organized by topic
 - Card counts for each deck
 - Carousel navigation between flashcards
