@@ -9,12 +9,11 @@ const colorMap = {
 };
 
 /**
- * Returns a hexadecimal string corresponding to the provided color name
- * string. If it isn't found in the colorMap object, colorMap.default is
- * returned.
+ * Converts a color name to its hexadecimal value.
+ * Uses the default green when the color name is not found.
  *
- * @param {string} colorName
- * @returns a hexadecimal string
+ * @param {string} colorName - The color name to look up.
+ * @returns {string} The hexadecimal color value.
  */
 function stringToHex(colorName) {
   const color = colorMap[colorName];
@@ -29,6 +28,13 @@ function stringToHex(colorName) {
  * @param {string} hexValue
  * @returns a color name string
  */
+
+/**
+ * Finds the color name matching a hexadecimal value.
+ *
+ * @param {string} hexValue - The hexadecimal color to look up.
+ * @returns {string|null} The matching color name, or null if not found.
+ */
 function hexToString(hexValue) {
   const colorString = Object.keys(colorMap).find((key) => {
     return colorMap[key] === hexValue;
@@ -38,10 +44,10 @@ function hexToString(hexValue) {
 }
 
 /**
- * Accepts an HTML element and removes all BEM "_color_" modifiers from its
- * class list.
+ * Removes all classes containing "_color_" from an HTML element.
  *
- * @param {HTMLElement} element
+ * @param {HTMLElement} element - The element whose classes to update.
+ * @returns {void}
  */
 function removeColorClasses(element) {
   [...element.classList].forEach((cls) => {

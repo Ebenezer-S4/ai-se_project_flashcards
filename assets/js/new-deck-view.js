@@ -13,11 +13,22 @@ errorCloseBtn.addEventListener("click", () => {
   errorModal.classList.remove("modal_visible");
 });
 
+/**
+ * Displays a message in the error modal.
+ *
+ * @param {string} message - The error message to display.
+ * @returns {void}
+ */
 export function showError(message) {
   errorMessage.textContent = message;
   errorModal.classList.add("modal_visible");
 }
 
+/**
+ * Enables the new deck form's submit button.
+ *
+ * @returns {void}
+ */
 export function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
@@ -75,6 +86,12 @@ form.addEventListener("submit", (evt) => {
     });
 });
 
+/**
+ * Normalizes a six-digit hexadecimal color, defaulting to green.
+ *
+ * @param {string} color - The selected color, with or without a #.
+ * @returns {string} A hexadecimal color beginning with #.
+ */
 function normalizeColor(color) {
   if (!color) return "#64d583";
 

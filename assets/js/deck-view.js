@@ -8,10 +8,25 @@ const flashcardsList = deckView.querySelector(".gallery__list");
 const deckTitle = deckView.querySelector(".gallery__title");
 const practiceBtn = deckView.querySelector(".gallery__practice-btn");
 
+/**
+ * Saves the current decks to the browser's localStorage.
+ *
+ * @returns {void}
+ */
 function saveDecks() {
   localStorage.setItem("flashcards-decks", JSON.stringify(decks));
 }
 
+/**
+ * Creates a flashcard element with flip and delete handlers.
+ *
+ * @param {Object} flashcard - The flashcard to display.
+ * @param {string} flashcard._id - The flashcard's server ID.
+ * @param {string} flashcard.question - The question text.
+ * @param {string} flashcard.answer - The answer text.
+ * @param {Object} deck - The deck containing the flashcard.
+ * @returns {HTMLElement} The populated flashcard element.
+ */
 function createFlashcardEl(flashcard, deck) {
   const template = flashcardTemplate.content.cloneNode(true);
   const flashcardEl = template.querySelector(".card");
@@ -52,6 +67,16 @@ function createFlashcardEl(flashcard, deck) {
   return flashcardEl;
 }
 
+/**
+ * Displays the deck name and renders its flashcards.
+ *
+ * @param {Object} deck - The deck to display.
+ * @param {string} deck._id - The deck's server ID.
+ * @param {string} deck.name - The deck name.
+ * @param {string} deck.color - The deck's hexadecimal color.
+ * @param {Object[]} deck.cards - The flashcards in the deck.
+ * @returns {void}
+ */
 function renderDeckView(deck) {
   deckTitle.textContent = deck.name;
   flashcardsList.querySelectorAll(".card").forEach((card) => card.remove());

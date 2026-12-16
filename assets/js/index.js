@@ -14,6 +14,16 @@ const homeDecksList = homeSelection.querySelector(".gallery__list");
 const newDeckBtn = homeSelection.querySelector(".gallery__new-card-btn");
 const newDeckView = document.querySelector("#new-deck-view");
 
+/**
+ * Creates a deck element and attaches its delete handler.
+ *
+ * @param {Object} deck - The deck to display.
+ * @param {string} deck._id - The server ID of the deck.
+ * @param {string} deck.name - The deck name.
+ * @param {string} deck.color - The deck's hexadecimal color.
+ * @param {Object[]} deck.cards - The cards in the deck.
+ * @returns {HTMLElement} The populated deck element.
+ */
 function createDeckEl(deck) {
   const template = deckTemplate.content.cloneNode(true);
   const deckEl = template.querySelector(".card");
@@ -49,15 +59,31 @@ function createDeckEl(deck) {
   return deckEl;
 }
 
+/**
+ * Creates a deck element and adds it to the home deck list.
+ *
+ * @param {Object} deck - The deck to display.
+ * @returns {void}
+ */
 function renderDeckEl(deck) {
   homeDecksList.prepend(createDeckEl(deck));
 }
 
+/**
+ * Clears the displayed decks and renders the fetched decks.
+ *
+ * @returns {void}
+ */
 function renderHomeView() {
   homeDecksList.querySelectorAll(".card").forEach((card) => card.remove());
   fetchedDecks.forEach(renderDeckEl);
 }
 
+/**
+ * Hides the home, deck, carousel, not-found, and new-deck views.
+ *
+ * @returns {void}
+ */
 function hideViews() {
   [homeSelection, deckView, carousel, notFoundSelection, newDeckView].forEach(
     (view) => {
@@ -66,6 +92,11 @@ function hideViews() {
   );
 }
 
+/**
+ * Displays the view matching the current URL hash.
+ *
+ * @returns {void}
+ */
 function router() {
   const hash = window.location.hash;
 
