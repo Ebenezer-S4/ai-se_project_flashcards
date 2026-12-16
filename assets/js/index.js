@@ -1,4 +1,4 @@
-import { decks, getDeckbyID, fetchedDecks } from "./decks.js";
+import { getDeckbyID, fetchedDecks } from "./decks.js";
 import { renderCarouselView } from "./carousel.js";
 import { hexToString } from "./colors.js";
 import { renderDeckView } from "./deck-view.js";
@@ -13,10 +13,6 @@ const notFoundSelection = document.querySelector("#not-found");
 const homeDecksList = homeSelection.querySelector(".gallery__list");
 const newDeckBtn = homeSelection.querySelector(".gallery__new-card-btn");
 const newDeckView = document.querySelector("#new-deck-view");
-
-function saveDecks() {
-  localStorage.setItem("flashcards-decks", JSON.stringify(decks));
-}
 
 function createDeckEl(deck) {
   const template = deckTemplate.content.cloneNode(true);

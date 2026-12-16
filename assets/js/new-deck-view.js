@@ -75,13 +75,6 @@ form.addEventListener("submit", (evt) => {
     });
 });
 
-function slugify(text) {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
 function normalizeColor(color) {
   if (!color) return "#64d583";
 

@@ -1,4 +1,4 @@
-import { decks } from "./decks.js";
+import { fetchedDecks as decks } from "./decks.js";
 import { hexToString } from "./colors.js";
 
 const flashcardTemplate = document.querySelector("#flashcard-template");
