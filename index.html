@@ -120,13 +120,24 @@
         <h2 class="not-found__title">404</h2>
         <p class="not-found__text">Page not found</p>
       </section>
-      <section id="about" hidden>
+      <section class class="about" id="about" hidden>
         <h2>About</h2>
         <p>
           Flash Cards helps you study by organizing questions and answers into
           decks. Open a deck to review its cards, or select Practice to study
           one card at a time.
         </p>
+
+        <h3>Example deck JSON</h3>
+        <pre class="about__code"><code>{
+  "name": "HTML Basics",
+  "cards": [
+    {
+      "question": "What does HTML stand for?",
+      "answer": "HyperText Markup Language"
+    }
+  ]
+}</code></pre>
       </section>
       <section class="new-deck-view" id="new-deck-view" hidden>
         <h2 class="new-deck-view__title">New Deck</h2>
