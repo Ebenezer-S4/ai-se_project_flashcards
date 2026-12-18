@@ -78,11 +78,53 @@
                 aria-label="Flip flashcard"
               ></button>
               <button
+                class="card__edit-btn"
+                type="button"
+                aria-label="Edit flashcard"
+              >
+                ✎
+              </button>
+              <button
                 type="button"
                 class="card__delete-btn"
                 aria-label="Delete flashcard"
               ></button>
             </div>
+          </li>
+        </template>
+        <template id="card-form-template">
+          <li class="card">
+            <form class="card__form">
+              <textarea
+                class="card__input"
+                name="question"
+                placeholder="Type the question or term"
+                aria-label="Question"
+                required
+              ></textarea>
+              <textarea
+                class="card__input"
+                name="answer"
+                placeholder="Type the answer"
+                aria-label="Answer"
+                required
+                hidden
+              ></textarea>
+              <div class="card__row">
+                <button
+                  class="card__flip-btn"
+                  type="button"
+                  aria-label="Switch between question and answer"
+                ></button>
+                <button
+                  class="card__save-btn"
+                  type="submit"
+                  aria-label="Save flashcard"
+                >
+                  ✓
+                </button>
+              </div>
+            </form>
           </li>
         </template>
         <ul class="gallery__list">
