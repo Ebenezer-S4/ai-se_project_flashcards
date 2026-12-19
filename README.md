@@ -32,4 +32,4 @@ https://ebenezer-s4.github.io/ai-se_project_flashcards/
 
 ## Project Pitch Video
 
-[watch my Flash Cards Project Pitch](https://drive.google.com/file/d/1-qdjwb2r9EpLMEYPcckbkmU8CWQu7KtA/view?usp=sharing)
+[watch my Sprint 6 project pitch](https://www.loom.com/share/ea8b90b169ef4caaa7571941d152867d)
